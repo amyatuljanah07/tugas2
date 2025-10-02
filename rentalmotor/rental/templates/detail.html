@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center motor-detail">
+        <div class="col-12 col-md-6">
+            <!---DETAIL MOTOR-->
+            <div class="card mb-4">
+                <img src="{{ motor.merek.foto.url }}" alt="Merek Image" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ motor.name }}</h5>
+                    <p class="card-text">
+                        <strong>Merek:</strong> {{ motor.merek.name }}<br/>
+                        <strong>Spesifikasi:</strong> {{ motor.merek.description }}<br/>
+                        <strong>Harga Sewa:</strong> {{ motor.rental_price }}<br/>
+                        <strong>Stok:</strong> {{ motor.available_stock }}
+                    </p>
+                </div>
+            </div>
+
+            <!---PESAN BERHASIL-->
+            {% if pesan_berhasil %}
+                <div class="alert alert-success mt-4">
+                    {{ pesan_berhasil }}
+                </div>
+            {% endif %}
+
+            <!---PESAN STOK HABIS-->
+            {% if motor.available_stock == 0 %}
+                <div class="alert alert-warning">
+                    Motor ini sedang tidak tersedia. Stok habis. Silahkan pilih motor lain.
+                </div>
+            {% else %}
+                <!---FORM PEMINJAMAN-->
+                <h2 class="form-section">Form Peminjaman</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    <label for="nik" class="form-label">NIK:</label>
+                    <input type="text" id="nik" name="nik" class="form-control" required>
+
+                    <label for="nama_peminjam" class="form-label">Nama Peminjam:</label>
+                    <input type="text" id="nama_peminjam" name="nama_peminjam" class="form-control" required>
+
+                    <label for="tanggal_pinjam" class="form-label">Tanggal Pinjam:</label>
+                    <input type="date" id="tanggal_pinjam" name="tanggal_pinjam" class="form-control" required>
+
+                    <label for="tanggal_kembali" class="form-label">Tanggal Kembali:</label>
+                    <input type="date" id="tanggal_kembali" name="tanggal_kembali" class="form-control" required>
+
+                    <button type="submit" class="btn btn-primary">Pesan</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+<style>
+    .card-img-top {
+        margin-bottom: 20px; /* Memberikan jarak bawah pada gambar */
+    }
+
+    .motor-detail {
+        margin-top: 20px; /* Memberikan jarak antara card dengan elemen lainnya */
+    }
+
+    .form-section {
+        margin-top: 30px; /* Memberikan jarak antara form dengan elemen di atasnya */
+    }
+
+    .form-control {
+        margin-bottom: 15px; /* Memberikan jarak antar input form */
+    }
+</style>
